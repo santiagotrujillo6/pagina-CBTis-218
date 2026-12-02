@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CBTis | Portal institucional</title>
+
+  <style>
+    :root {
+      --vino: #611232;
+      --vino-oscuro: #421023;
+      --dorado: #bc955c;
+      --fondo: #f5f3f1;
+      --texto: #28252a;
+      --gris: #625c61;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--texto);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+
+    .contenedor {
+      width: min(1160px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .barra-superior {
+      background: #f4f1ee;
+      border-bottom: 1px solid #e7e1dd;
+      font-size: 0.83rem;
+    }
+
+    .barra-superior .contenedor {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 38px;
+    }
+
+    .barra-superior a {
+      color: #4c4549;
+      text-decoration: none;
+    }
+
+    .barra-superior nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    header {
+      color: white;
+      background: var(--vino);
+    }
+
+    .encabezado {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      padding: 21px 0;
+    }
+
+    .logo {
+      width: 54px;
+      height: 54px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border: 2px solid white;
+      border-radius: 50%;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .nombre-plantel {
+      border-left: 1px solid rgba(255,255,255,.4);
+      padding-left: 17px;
+    }
+
+    .nombre-plantel strong {
+      display: block;
+      font: 500 1.35rem Georgia, serif;
+    }
+
+    .nombre-plantel span {
+      color: #f1e6e8;
+      font-size: 0.86rem;
+    }
+
+    .busqueda {
+      display: flex;
+      width: 290px;
+      margin-left: auto;
+    }
+
+    .busqueda input {
+      width: 100%;
+      min-width: 0;
+      padding: 11px;
+      border: 0;
+      border-radius: 3px 0 0 3px;
+      font-size: 0.9rem;
+    }
+
+    .busqueda button {
+      padding: 0 16px;
+      color: white;
+      background: var(--vino-oscuro);
+      border: 0;
+      cursor: pointer;
+    }
+
+    .navegacion {
+      background: var(--vino-oscuro);
+    }
+
+    .navegacion nav {
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+    }
+
+    .navegacion a {
+      padding: 13px 16px;
+      color: white;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .navegacion a:hover {
+      background: rgba(255,255,255,.13);
+      text-decoration: underline;
+    }
+
+    .portada {
+      display: flex;
+      min-height: 365px;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(100deg, rgba(42,12,28,.88), rgba(42,12,28,.35)),
+        linear-gradient(135deg, #7e4254, #c8b5a9 55%, #61737a);
+    }
+
+    .contenido-portada {
+      max-width: 680px;
+      padding: 54px 0;
+    }
+
+    .etiqueta {
+      color: #f3d8ac;
+      font-size: 0.78rem;
+      font-weight: bold;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .portada h1 {
+      margin: 13px 0 15px;
+      font: 500 clamp(2.25rem, 5vw, 3.6rem)/1.1 Georgia, serif;
+    }
+
+    .portada p {
+      max-width: 590px;
+      margin: 0 0 25px;
+      color: #f5eff0;
+      font-size: 1.08rem;
+    }
+
+    .boton {
+      display: inline-block;
+      padding: 12px 19px;
+      color: #241c1d;
+      background: var(--dorado);
+      border-radius: 2px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .boton:hover { background: #d2b47e; }
+
+    .accesos {
+      position: relative;
+      margin-top: -26px;
+      background: white;
+      box-shadow: 0 5px 20px rgba(35,20,28,.08);
+    }
+
+    .rejilla-accesos {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .accesos a {
+      display: block;
+      padding: 22px;
+      border-right: 1px solid #e5dfe2;
+      text-decoration: none;
+    }
+
+    .accesos a:last-child { border-right: 0; }
+    .accesos a:hover { background: #faf7f8; }
+
+    .accesos strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--vino);
+    }
+
+    .accesos span {
+      color: var(--gris);
+      font-size: 0.84rem;
+    }
+
+    main {
+      padding: 54px 0 64px;
+      background: var(--fondo);
+    }
+
+    .titulo-seccion {
+      margin: 0;
+      color: var(--vino);
+      font: 500 2rem Georgia, serif;
+    }
+
+    .descripcion-seccion {
+      margin: 5px 0 22px;
+      color: var(--gris);
+    }
+
+    .noticias {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tarjeta {
+      background: white;
+      border: 1px solid #e5dfe2;
+    }
+
+    .imagen-tarjeta {
+      display: grid;
+      height: 130px;
+      place-items: center;
+      color: #6c5739;
+      background: linear-gradient(120deg, #d9c5a0, #f0e7d7);
+      font: italic 1.1rem Georgia, serif;
+    }
+
+    .tarjeta:nth-child(2) .imagen-tarjeta {
+      color: #35565c;
+      background: linear-gradient(120deg, #b9c8c9, #e3e8e4);
+    }
+
+    .tarjeta:nth-child(3) .imagen-tarjeta {
+      color: #714454;
+      background: linear-gradient(120deg, #d8b5bd, #f0e0e0);
+    }
+
+    .contenido-tarjeta { padding: 17px 18px; }
+
+    .fecha {
+      color: #776b6e;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .tarjeta h3 {
+      margin: 7px 0;
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .tarjeta p {
+      margin: 0;
+      color: var(--gris);
+      font-size: 0.9rem;
+    }
+
+    .informacion {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 42px;
+    }
+
+    .panel {
+      padding: 25px 27px;
+      background: white;
+      border-left: 4px solid var(--dorado);
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      color: var(--vino);
+      font: 500 1.55rem Georgia, serif;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--gris);
+    }
+
+    footer {
+      padding: 35px 0;
+      color: #eee;
+      background: #282329;
+    }
+
+    footer p {
+      color: #c5bdc2;
+      font-size: 0.86rem;
+    }
+
+    footer a { color: #f0d8ae; }
+
+    @media (max-width: 760px) {
+      .barra-superior nav { display: none; }
+
+      .encabezado {
+        flex-wrap: wrap;
+      }
+
+      .nombre-plantel strong { font-size: 1rem; }
+
+      .busqueda {
+        width: 100%;
+        margin: 5px 0 0;
+      }
+
+      .navegacion nav {
+        flex-wrap: wrap;
+      }
+
+      .navegacion a {
+        padding: 11px;
+      }
+
+      .rejilla-accesos,
+      .noticias,
+      .informacion {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .accesos a:nth-child(2) { border-right: 0; }
+
+      .accesos a:nth-child(-n+2) {
+        border-bottom: 1px solid #e5dfe2;
+      }
+
+      .noticias .tarjeta:first-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 480px) {
+      .contenedor { width: calc(100% - 28px); }
+
+      .rejilla-accesos,
+      .noticias,
+      .informacion {
+        grid-template-columns: 1fr;
+      }
+
+      .noticias .tarjeta:first-child { grid-column: auto; }
+
+      .portada { min-height: 330px; }
+      .portada h1 { font-size: 2.2rem; }
+    }
+
+
+  .rejilla-accesos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 30px auto;
+  }
+
+  .acceso {
+    min-height: 120px;
+    padding: 22px;
+    color: white;
+    background: linear-gradient(135deg, #611232, #92254e);
+    border: 0;
+    border-bottom: 5px solid #bc955c;
+    border-radius: 10px;
+    box-shadow: 0 6px 14px #0003;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, background .2s;
+  }
+
+  .acceso:hover {
+    background: linear-gradient(135deg, #81204a, #b23d68);
+    box-shadow: 0 10px 20px #0004;
+    transform: translateY(-5px);
+  }
+
+  .acceso:focus-visible {
+    outline: 3px solid #d7b875;
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 750px) {
+    .rejilla-accesos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .rejilla-accesos {
+      grid-template-columns: 1fr;
+    }
+  }
+  .cerrar-pagina {
+  display: none;
+  margin: 20px auto;
+  padding: 10px 16px;
+  color: white;
+  background: #611232;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+</style>
+  </style>
+</head>
+
+<body>
+  <div class="barra-superior">
+    <div class="contenedor">
+      <a href="#inicio">Portal institucional CBTis</a>
+      <nav>
+        <a href="#institucion">Conócenos</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#avisos">Avisos</a>
+      </nav>
+    </div>
+  </div>
+
+  <header id="inicio">
+    <div class="contenedor encabezado">
+      <div class="logo">CBTis</div>
+
+      <div class="nombre-plantel">
+        <strong>Centro de Bachillerato Tecnológico</strong>
+        <span>Educación tecnológica para construir el futuro</span>
+      </div>
+
+      <form class="busqueda" onsubmit="event.preventDefault()">
+        <input type="search" placeholder="Buscar en el sitio" aria-label="Buscar">
+        <button type="submit" aria-label="Buscar">⌕</button>
+      </form>
+    </div>
+
+    <div class="navegacion">
+      <nav class="contenedor">
+        <a href="#institucion">Institución</a>
+        <a href="#oferta">Oferta educativa</a>
+        <a href="#servicios">Servicios escolares</a>
+        <a href="#noticias">Noticias</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="portada">
+    <div class="contenedor contenido-portada">
+      <div class="etiqueta">Educación media superior</div>
+      <h1>Aprende, crea y transforma tu futuro</h1>
+      <p>Conoce la oferta educativa, los servicios y las actividades de nuestra comunidad CBTis.</p>
+      <a class="boton" href="#oferta">Explora nuestra oferta educativa</a>
+    </div>
+
+  </section>
+
+<section class="contenedor accesos" aria-label="Accesos rápidos">
+  <div class="rejilla-accesos">
+    <button class="acceso" onclick="mostrarPagina('oferta')">Oferta educativa</button>
+    <button class="acceso" onclick="mostrarPagina('servicios')">Servicios escolares</button>
+    <button class="acceso" onclick="mostrarPagina('noticias')">Noticias y avisos</button>
+    <button class="acceso" onclick="mostrarPagina('contacto')">Ubicación y contacto</button>
+  </div>
+</section>
+
+<main id="contenido-pagina">
+  <button class="cerrar-pagina" onclick="cerrarPagina()">✕ Cerrar</button>
+  <div id="detalle-pagina"></div>
+</main>
+
+<script>
+  const paginas = {
+    oferta: `
+      <h1>Oferta educativa</h1>
+      <p>El CBTis No. 218 “Julián Villagrán” ofrece bachillerato tecnológico con las carreras técnicas de Construcción, Contabilidad, Mecánica Industrial, Programación y Ciencias de Datos e Información. Al concluir, sus estudiantes pueden continuar sus estudios universitarios o incorporarse al campo laboral.c</p>
+      <img src="plantel.png" alt="Estudiantes del CBTis 218">
+    `,
+    servicios: `
+      <h1>Servicios escolares</h1>
+      <p>Aquí escribe información sobre inscripciones, constancias y trámites.</p>
+      <img src="https://ejemplo.com/imagen-servicios.jpg" alt="Servicios escolares">
+    `,
+    noticias: `
+      <h1>Noticias y avisos</h1>
+      <p>Aquí publica noticias, fechas importantes y convocatorias.</p>
+      <img src="https://ejemplo.com/imagen-noticias.jpg" alt="Noticias del plantel">
+    `,
+    contacto: `
+      <h1>Ubicación y contacto</h1>
+      <p>Aquí agrega la dirección, teléfono y correo de tu plantel.</p>
+      <img src="https://ejemplo.com/imagen-plantel.jpg" alt="Plantel CBTis">
+    `
+  };
+
+  function mostrarPagina(seccion) {
+    document.getElementById("contenido-pagina").innerHTML = paginas[seccion];
+    document.getElementById("contenido-pagina").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+</script>
+  </section>
+
+  <main>
+    <div class="contenedor">
+      <section id="noticias">
+        <h2 class="titulo-seccion">Noticias y avisos</h2>
+        <p class="descripcion-seccion">Información reciente de nuestra comunidad educativa.</p>
+
+        <div class="noticias">
+          <article class="tarjeta">
+            <div class="imagen-tarjeta">Comunidad CBTis</div>
+            <div class="contenido-tarjeta">
+              <div class="fecha">Aviso escolar · [Fecha]</div>
+              <h3>Consulta las fechas importantes del semestre</h3>
+              <p>Agrega aquí información útil para estudiantes y familias.</p>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="imagen-tarjeta">Tecnología</div>
+            <div class="contenido-tarjeta">
+              <div class="fecha">Oferta educativa · [Fecha]</div>
+              <h3>Descubre las especialidades de nuestro plantel</h3>
+              <p>Conoce las opciones de formación técnica disponibles.</p>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="imagen-tarjeta">Actividades</div>
+            <div class="contenido-tarjeta">
+              <div class="fecha">Comunidad · [Fecha]</div>
+              <h3>Actividades y eventos escolares</h3>
+              <p>Comparte convocatorias, logros y eventos del CBTis.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="informacion">
+        <article class="panel" id="institucion">
+          <h2>Conoce nuestro plantel</h2>
+          <p>Agrega aquí la historia, misión y datos de tu CBTis.</p>
+        </article>
+
+        <article class="panel" id="oferta">
+          <h2>Formación para el futuro</h2>
+          <p>Presenta las carreras técnicas y opciones académicas de tu escuela.</p>
+        </article>
+
+        <article class="panel" id="servicios">
+          <h2>Servicios escolares</h2>
+          <p>Incluye información sobre trámites, becas y control escolar.</p>
+        </article>
+
+        <article class="panel" id="avisos">
+          <h2>Información para estudiantes</h2>
+          <p>Publica avisos, calendario escolar y convocatorias.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer id="contacto">
+    <div class="contenedor">
+      <strong>CBTis No. ___</strong>
+      <p>
+        [Nombre oficial del plantel]<br>
+        [Dirección], [Ciudad, Estado]<br>
+        Teléfono: [número] · Correo: [correo institucional]
+      </p>
+      <a href="#inicio">Volver al inicio ↑</a>
+      <p>© [Año] CBTis No. ___ · Sitio informativo del plantel</p>
+    </div>
+  </footer>
+</body>
+</html>
